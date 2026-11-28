@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+.DS_Store
+Thumbs.db
+config.local.json
+.agentos/
+*.key
+*.dpapi

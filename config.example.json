@@ -1,0 +1,38 @@
+{
+  "vault": "C:/Users/YOU/Documents/AI-Knowledge-Hub",
+  "state_dir": ".agentos",
+  "read_folders": [
+    "00-Dashboard",
+    "01-Projects",
+    "02-AI-Agents",
+    "03-Research",
+    "04-Codex",
+    "05-Business",
+    "06-Daily-Logs",
+    "07-Templates"
+  ],
+  "max_note_bytes": 262144,
+  "hivemynd": {
+    "url": "http://127.0.0.1:27183",
+    "key_file": "C:/Users/YOU/.hivemynd/vaults/VAULT-ID/bridge-ID.key",
+    "agent": "codex",
+    "verify_seconds": 6
+  },
+  "write": {
+    "enabled": false,
+    "allowed_notes": [
+      "04-Codex/Integration.md",
+      "01-Projects/AirMX.md",
+      "01-Projects/FactoryOS-v2.md",
+      "01-Projects/FactoryOS-v2/Documentation.md",
+      "01-Projects/FactoryOS-v2/Integration-Tests/Knowledge-Sync.md"
+    ]
+  },
+  "projects": {},
+  "retired_projects": [
+    "FactoryOS"
+  ],
+  "retired_notes": [
+    "01-Projects/FactoryOS.md"
+  ]
+}
