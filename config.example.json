@@ -34,5 +34,37 @@
   ],
   "retired_notes": [
     "01-Projects/FactoryOS.md"
-  ]
+  ],
+  "knowledge": {
+    "enabled": false,
+    "mode": "manual",
+    "interval_seconds": 300,
+    "read_enabled": true,
+    "proposals_enabled": false,
+    "source_docs": [
+      "PROJECT_STATUS.md"
+    ],
+    "read_notes": [
+      "01-Projects/FactoryOS-v2.md"
+    ],
+    "documentation_note": "01-Projects/FactoryOS-v2.md",
+    "agents": {
+      "codex": [
+        "status",
+        "read",
+        "search",
+        "propose",
+        "plan",
+        "history"
+      ],
+      "claude": [
+        "status",
+        "read",
+        "search",
+        "propose",
+        "plan",
+        "history"
+      ]
+    }
+  }
 }
