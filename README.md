@@ -95,6 +95,20 @@ The Obsidian side uses the community **Hivemynd** plugin by J Tansill for its lo
 - The FactoryOS-v2 knowledge bridge (`agentos/knowledge.py`) is scoped to one hard-coded project name; it should come from config.
 - The operations journal grows quickly when the knowledge watcher polls and needs rotation.
 
+## Lessons learned: the read loop
+
+In late November 2026 the knowledge watcher (`scripts/knowledge_watch.py`) got stuck in a read loop. A sync kept failing a safety check, and the watcher had no backoff: after each failure it went straight back to the top of its loop, which sleeps at most 5 seconds, and tried again. With the extra time each attempt took, that came to a retry about every 7 seconds.
+
+Every retry re-read the same project documentation note. On 25, 26 and 30 November the note was read roughly 11,800 times, about 118 million tokens of reads that nobody needed. Meanwhile no note was actually written, because the sync never got far enough to stage anything for approval, so the vault quietly went stale.
+
+What changed:
+
+- **Backoff after failure.** A failed sync now sets the next run a full `interval_seconds` away, the same as a successful one. A persistent failure over one hour at the default 300-second interval now costs 12 attempts instead of about 500.
+- **Sync off by default.** `config.example.json` ships with `knowledge.enabled: false` and `mode: "manual"`. Automatic sync is something to turn on deliberately, not something that runs because it was left on.
+- **Fewer, shorter notes.** Agents read one short status note per project, once per task, rather than a long documentation note on every pass.
+
+The broader lesson: any loop that reads on a timer needs the same delay on its failure path as on its success path, and a "failed" state should be visible somewhere a person looks, not only in a status file.
+
 ## Structure
 
 ```

@@ -37,6 +37,8 @@ def main():
             except (OSError, SafetyError, ValueError) as error:
                 knowledge.record("worker_failure", error_type=type(error).__name__)
                 last_error = {"error_type": type(error).__name__, "at": now()}
+                # Back off after a failure so a persistent error cannot re-read notes every few seconds.
+                next_run = time.monotonic() + knowledge.config["interval_seconds"]
                 status.update({"state": "failed", "error_type": type(error).__name__, "at": now()})
                 atomic_json(knowledge.root / "worker-status.json", status)
             if args.once:
